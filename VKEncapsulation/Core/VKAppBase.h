@@ -701,7 +701,7 @@ public:
 	}
 	// Will call RecreateSwapchain() if the swapchain already exists.
 	RESULT SetSurfaceFormat(SurfaceFormatKHR surfaceFormat) {
-		if (!surfaceFormats.size())
+		if (surfaceFormats.empty())
 			if (Result result = GetSurfaceFormats())
 				return result;
 		bool formatIsAvailable = false;
@@ -764,7 +764,7 @@ public:
 			OutputMessage("[ vke::ApplicationBase ] WARNING\nVK_IMAGE_USAGE_TRANSFER_DST_BIT is not supported by the surface!\n");
 
 		// Get surface formats
-		if (!surfaceFormats.size())
+		if (surfaceFormats.empty())
 			if (Result result = GetSurfaceFormats())
 				return result;
 		// Select a four-component UNORM format if surface format is not determined

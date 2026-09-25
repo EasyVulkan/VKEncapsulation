@@ -469,7 +469,7 @@ protected:
 	static VkBaseOutStructure** SetPNext(VkBaseOutStructure*& pBegin, VkBaseOutStructure* pNext, bool allowDuplicate = false) {
 		if (!pNext)
 			return nullptr;
-		auto SetPNext_Internal = [](auto&& self, VkBaseOutStructure*& pBegin, VkBaseOutStructure* pNext, bool allowDuplicate)->VkBaseOutStructure** {
+		auto SetPNext_Inner = [](auto&& self, VkBaseOutStructure*& pBegin, VkBaseOutStructure* pNext, bool allowDuplicate)->VkBaseOutStructure** {
 			if (pBegin == pNext)
 				return nullptr;
 			if (pBegin)
@@ -481,7 +481,7 @@ protected:
 			else
 				return &(pBegin = pNext);
 		};
-		return SetPNext_Internal(SetPNext_Internal, pBegin, pNext, allowDuplicate);
+		return SetPNext_Inner(SetPNext_Inner, pBegin, pNext, allowDuplicate);
 	}
 public:
 	StructureBase& AddNextStructure(STypeStructureRef<forTemporaryUsage> next, bool allowDuplicate = false, OptionalRef<VkBaseOutStructure**> ppBack = {}) requires(isChainable) {

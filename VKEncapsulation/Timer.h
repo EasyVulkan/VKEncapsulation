@@ -11,7 +11,8 @@ class Timer {
 	/* Static */
 	static constexpr auto PrintToConsole = [](double value) { std::cout << std::format("{}\n", value); };
 public:
-	Timer(void(*fPrint)(double) = PrintToConsole) :fPrint(fPrint) {
+	Timer(void(*fPrint)(double) = PrintToConsole) :
+		fPrint(fPrint) {
 		start = last = std::chrono::steady_clock::now();
 	}
 	~Timer() { if (fPrint) fPrint(DurationFromStart()); }
