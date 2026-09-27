@@ -111,8 +111,8 @@ struct DeferredToScreen {
 			pipelineCiPack.dynamicStates.push_back(VK_DYNAMIC_STATE_SCISSOR);
 			pipelineCiPack.UpdateAllArrays();
 			pipelineCiPack.createInfo.
-				Layout(pipelineLayout_gBuffer).
 				Stages(shaderStageCreateInfos_gBuffer).
+				Layout(pipelineLayout_gBuffer).
 				AddNextStructure(pipelineRenderingCreateInfo).
 				AddNextStructure(renderingAttachmentLocationInfo);
 			pipelineRenderingCreateInfo.
@@ -127,8 +127,8 @@ struct DeferredToScreen {
 			pipelineCiPack.depthStencilStateCi.DepthTestEnable(VK_FALSE);
 			pipelineCiPack.colorBlendStateCi.AttachmentCount(3);
 			pipelineCiPack.createInfo.
-				Layout(pipelineLayout_composition).
 				Stages(shaderStageCreateInfos_composition).
+				Layout(pipelineLayout_composition).
 				AddNextStructure(renderingInputAttachmentIndexInfo);
 			renderingAttachmentLocationInfo.ColorAttachmentLocations(colorAttachmentLocations_composition);
 			renderingInputAttachmentIndexInfo.ColorAttachmentInputIndices(colorAttachmentLocations_gBuffer);

@@ -1,10 +1,10 @@
+#include <chrono>
+#include <thread>
 #define VK_ENCAPSULATION_RESULT_THROW
 #include "WindowSystem/Glfw.hpp"
 #define STB_IMAGE_IMPLEMENTATION
 #include "Plus/AppBasePlus.h"
 #include "Timer.h"
-#include <chrono>
-#include <thread>
 
 VK_ENCAPSULATION_EXT_NAMESPACE_BEGIN
 auto& swapchainImageExtent = VkeApp::Base().SwapchainCreateInfo().imageExtent;
@@ -100,8 +100,8 @@ struct ToScreen {
 			pipelineCiPack.dynamicStates.push_back(VK_DYNAMIC_STATE_SCISSOR);
 			pipelineCiPack.UpdateAllArrays();
 			pipelineCiPack.createInfo.
-				Layout(pipelineLayout).
 				Stages(shaderStageCreateInfos).
+				Layout(pipelineLayout).
 				AddNextStructure(pipelineRenderingCreateInfo.
 					ColorAttachmentFormats(VkeApp::Base().SwapchainCreateInfo().imageFormat));
 			pipeline = pipelineCiPack;

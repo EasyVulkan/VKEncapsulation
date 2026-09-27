@@ -33,8 +33,8 @@ struct ToScreen {
 			pipelineCiPack.dynamicStates.push_back(VK_DYNAMIC_STATE_SCISSOR);
 			pipelineCiPack.UpdateAllArrays();
 			pipelineCiPack.createInfo.
-				Layout(pipelineLayout).
 				Stages(shaderStageCreateInfos).
+				Layout(pipelineLayout).
 				AddNextStructure(pipelineRenderingCreateInfo.
 					ColorAttachmentFormats(VkeApp::Base().SwapchainCreateInfo().imageFormat));
 			pipeline = pipelineCiPack;
