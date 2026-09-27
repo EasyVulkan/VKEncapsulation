@@ -938,7 +938,7 @@ public:
 	// Call Terminate() if you need to terminate Vulkan before program exits.
 	void Terminate() {
 		this->~ApplicationBase();
-		new(this) ApplicationBase();
+		new(this) ApplicationBase;
 		apiVersion = VK_API_VERSION_1_0;
 		selectedPhysicalDeviceIndex = 0;
 		presentationQueueIndex = 0;

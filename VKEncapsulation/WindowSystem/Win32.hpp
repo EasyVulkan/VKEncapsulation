@@ -34,7 +34,7 @@ class Window {
 	MSG message = {};
 	bool isMinimized = false;
 	bool shouldClose = true;
-	LRESULT(*fHandleMessage)(HWND, UINT, WPARAM, LPARAM) = nullptr;
+	LRESULT(*fnHandleMessage)(HWND, UINT, WPARAM, LPARAM) = nullptr;
 	/* -------------------- */
 	static LRESULT CALLBACK WindowProcedureSetup(HWND hWindow, UINT message, WPARAM wParam, LPARAM lParam) {
 		// WM_NCCREATE is sent before WM_CREATE. NC means non-client area (e.g. title bar, system menu).
@@ -43,7 +43,7 @@ class Window {
 		Window* pWindow = reinterpret_cast<Window*>(reinterpret_cast<CREATESTRUCTW*>(lParam)->lpCreateParams);
 		// Store a pointer of the user-defined window object, in case you want to acces the object in the WNDPROC function.
 		SetWindowLongPtr(hWindow, GWLP_USERDATA, (LONG_PTR)pWindow);
-		// WindowProcedureSetup(...) should be called only once, reset WNDPROC to a static function which calls fHandleMessage(...) directly.
+		// WindowProcedureSetup(...) should be called only once, reset WNDPROC to a static function which calls fnHandleMessage(...) directly.
 		SetWindowLongPtr(hWindow, GWLP_WNDPROC, (LONG_PTR)WindowProcedureThunk);
 		return WindowProcedureThunk(hWindow, message, wParam, lParam);
 	}
@@ -62,8 +62,8 @@ class Window {
 			return 0;
 		}
 		return (
-			pWindow->fHandleMessage ?
-			pWindow->fHandleMessage :
+			pWindow->fnHandleMessage ?
+			pWindow->fnHandleMessage :
 			DefWindowProc)(hWindow, message, wParam, lParam);
 	}
 public:
@@ -82,7 +82,7 @@ public:
 	const bool& IsMinimized() const { return isMinimized; }
 	const bool& ShouldClose() const { return shouldClose; }
 	/* Setter */
-	void FHandleMessage(LRESULT(*fHandleMessage)(HWND, UINT, WPARAM, LPARAM)) { this->fHandleMessage = fHandleMessage; }
+	void FnHandleMessage(LRESULT(*fnHandleMessage)(HWND, UINT, WPARAM, LPARAM)) { this->fnHandleMessage = fnHandleMessage; }
 	/* Non-const Function */
 	void Create(const wchar_t* name, SIZE size, DWORD style, DWORD exStyle = 0, const WNDCLASSEX& windowClass = MainWindowClass()) {
 		RECT area = { 0, 0, size.cx, size.cy };

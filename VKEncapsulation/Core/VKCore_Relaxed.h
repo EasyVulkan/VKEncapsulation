@@ -537,7 +537,7 @@ auto CopyHandles(auto& dstHandles) {
 void Destroy(auto& object) {
 	using T = std::decay_t<decltype(object)>;
 	object.~T();
-	new(std::addressof(object)) T();
+	new(std::addressof(object)) T;
 }
 
 /* Initialization Function */

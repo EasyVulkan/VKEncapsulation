@@ -202,7 +202,7 @@ CmdPushDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout_composition
 
 * 当前 Core 的最后更新日期是：**2026.08.10**
 * 当前 Plus 的最后更新日期是：**2026.08.10**
-* 当前 WindowSystem 的最后更新日期是：**2026.08.10**
+* 当前 WindowSystem 的最后更新日期是：**2026.09.29**
 
 ### 更新频率
 
@@ -244,6 +244,12 @@ CmdPushDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout_composition
 * 在动态渲染中使用输入附件
 * 推送描述符（push descriptor）
 * 简易延迟渲染
+
+### TextRendering.[hpp](VKEncapsulation/Sample/TextRendering.hpp)
+
+* 使用SDF贴图渲染文本
+
+    这是我的开源库 [Chime_TrueType](https://github.com/EasyVulkan/Chime_TrueType) 的示例，在程序启动阶段用CPU高速生成SDF贴图，然后用 Vulkan API 实现高效实时渲染。
 
 [](二级标题)
 ## 更新履历
