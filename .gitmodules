@@ -1,3 +1,4 @@
 [submodule "VKEncapsulation/Dependency/Chime_TrueType"]
 	path = VKEncapsulation/Dependency/Chime_TrueType
 	url = https://github.com/EasyVulkan/Chime_TrueType
+	branch = code
