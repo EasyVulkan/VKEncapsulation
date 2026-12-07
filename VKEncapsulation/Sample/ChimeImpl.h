@@ -222,7 +222,7 @@ public:
 			{ float(font.ImageLayerWidth()), float(font.ImageLayerHeight()) }
 		};
 		if (font.PixelDistanceScale()) {
-			constants.pixelDistanceScale = std::min(font.PixelDistanceScale() * font.FontHeight() / (textPrinter.FontHeight() * graphics::Base().GlobalScale()), 255.f);
+			constants.pixelDistanceScale = font.PixelDistanceScale() / graphics::Base().GlobalScale();
 			CmdBindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, Pipeline(Text_Sdf));
 			CmdPushConstants(PipelineLayout(Text_Sdf), VK_SHADER_STAGE_VERTEX_BIT, 0, { 24, &constants });
 			CmdPushConstants(PipelineLayout(Text_Sdf), VK_SHADER_STAGE_FRAGMENT_BIT, 24, { 4, &constants.pixelDistanceScale });
