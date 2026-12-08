@@ -188,8 +188,8 @@ public:
 	}
 	/* Getter */
 	const oop::Fence& Fence() const { return fences[*this]; }
-	Semaphore Semaphore_ImageIsAvailable() const { return semaphores_imageIsAvailable[index_swapImage]; }
-	Semaphore Semaphore_RenderingIsOver() const { return semaphores_renderingIsOver[*this]; }
+	const Semaphore& Semaphore_ImageIsAvailable() const { return semaphores_imageIsAvailable[index_swapImage]; }
+	const Semaphore& Semaphore_RenderingIsOver() const { return semaphores_renderingIsOver[*this]; }
 	/* Const Function */
 	operator uint32_t() const { return VkeApp::Base().CurrentSwapchainImageIndex(); }
 	/* Non-const Function */
